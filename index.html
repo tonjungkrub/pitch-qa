@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Pitch Q&amp;A Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column of cue cards. Numbers first (memorize), then questions filterable by who answers. Calorie orange + protein teal come from the app's two rings. */
+:root {
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --ink: #161A22;
+  --muted: #5B6372;
+  --line: #E1E4EA;
+  --kcal: #C85E17;
+  --kcal-soft: #FCEBDD;
+  --prot: #0F8577;
+  --prot-soft: #DDF3EF;
+  --warn: #A3361F;
+  --warn-soft: #FBE4DE;
+  --ff-display: "Anuphan", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --ff-body: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  --ff-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141A; --surface: #1A1E26; --ink: #ECEEF2; --muted: #A1A8B5; --line: #2C323D;
+    --kcal: #F29A5C; --kcal-soft: #3A2516; --prot: #4FD1BE; --prot-soft: #12302C;
+    --warn: #F08C76; --warn-soft: #3A1E18; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141A; --surface: #1A1E26; --ink: #ECEEF2; --muted: #A1A8B5; --line: #2C323D;
+  --kcal: #F29A5C; --kcal-soft: #3A2516; --prot: #4FD1BE; --prot-soft: #12302C;
+  --warn: #F08C76; --warn-soft: #3A1E18; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--ff-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--ff-display); text-wrap: balance; margin: 0; line-height: 1.3; }
+h1 { font-size: 2rem; font-weight: 700; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+h3 { font-size: 1.08rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--prot); }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lede { color: var(--muted); max-width: 62ch; }
+header { display: grid; gap: 10px; }
+.rings { display: flex; gap: 6px; }
+.rings span { width: 16px; height: 16px; border-radius: 50%; border: 4px solid var(--kcal); }
+.rings span + span { border-color: var(--prot); }
+section { display: grid; gap: 16px; }
+.sec-head { display: grid; gap: 4px; }
+
+/* Answer recipe */
+.recipe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 4px; align-content: start; }
+.step b { font-family: var(--ff-display); }
+.step small { color: var(--muted); font-size: .88rem; }
+.fallback { font-size: .95rem; color: var(--muted); }
+.fallback q { color: var(--ink); }
+
+/* Numbers */
+.num-group { display: grid; gap: 8px; }
+.num-group h3 { font-size: .95rem; color: var(--muted); }
+.nums { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.num { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 14px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.num:first-child { border-top: 0; }
+.num .v { font-family: var(--ff-num); font-weight: 600; font-size: 1.05rem; color: var(--kcal); font-variant-numeric: tabular-nums; line-height: 1.4; }
+.num.own .v { color: var(--prot); }
+.num .d { min-width: 0; display: grid; gap: 2px; }
+.num .say { font-size: .95rem; }
+.num .src { font-size: .8rem; color: var(--muted); }
+.chip { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-right: 6px; vertical-align: 1px; }
+.chip.ours { background: var(--prot-soft); color: var(--prot); }
+.chip.solid { background: var(--kcal-soft); color: var(--kcal); }
+.chip.est { background: var(--line); color: var(--muted); }
+
+/* Filter */
+.filter { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 2; }
+.filter button { font: inherit; font-size: .9rem; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.filter button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filter button:focus-visible { outline: 2px solid var(--prot); outline-offset: 2px; }
+
+/* Questions */
+.qs { display: grid; gap: 14px; counter-reset: q; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 10px; counter-increment: q; }
+.q-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.who { font-size: .75rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--prot-soft); color: var(--prot); }
+.tough { font-size: .75rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); }
+.q h3::before { content: "Q" counter(q) "  "; font-family: var(--ff-num); color: var(--muted); font-weight: 500; font-size: .9rem; }
+.a { border-left: 3px solid var(--line); padding-left: 14px; display: grid; gap: 8px; }
+.keep { font-size: .85rem; color: var(--muted); }
+.keep b { font-family: var(--ff-num); color: var(--ink); font-weight: 600; }
+
+/* Don't say */
+.dont { background: var(--warn-soft); border-radius: 12px; padding: 18px; display: grid; gap: 10px; }
+.dont h2 { color: var(--warn); }
+.dont ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.sources { font-size: .85rem; color: var(--muted); }
+.sources ol { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 3px; }
+.sources a { overflow-wrap: anywhere; }
+
+@media (max-width: 560px) {
+  h1 { font-size: 1.6rem; }
+  .recipe { grid-template-columns: minmax(0, 1fr); }
+  .num { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="rings" aria-hidden="true"><span></span><span></span></div>
+  <p class="eyebrow">Calorie &amp; Protein Tracker · Final pitch</p>
+  <h1>เตรียมตอบคำถามกรรมการ</h1>
+  <p class="lede">16 คำถามที่กรรมการน่าจะถามจริง พร้อมคำตอบแบบพูดได้เลย และตัวเลขที่ควรจำไว้ ทุกตัวเลขมีแหล่งที่มา ข้อมูล ณ 27 พ.ย. 2026</p>
+</header>
+
+<section>
+  <div class="sec-head">
+    <h2>สูตรตอบทุกคำถาม</h2>
+    <p class="lede">ตอบไม่เกิน 3 ประโยค ยิ่งสั้นยิ่งดูมั่นใจ</p>
+  </div>
+  <div class="recipe">
+    <div class="step"><b>1. ตอบตรง ๆ ก่อน</b><small>ประโยคแรกคือคำตอบ ไม่ต้องปูพื้น</small></div>
+    <div class="step"><b>2. ตัวเลข 1 ตัว</b><small>หลักฐานหนึ่งอย่างพอ เลือกจากตารางด้านล่าง</small></div>
+    <div class="step"><b>3. พากลับจุดแข็ง</b><small>ปิดด้วย: เร็ว ง่าย ข้อมูลเป็นของผู้ใช้</small></div>
+  </div>
+  <p class="fallback">ถ้าไม่รู้คำตอบ อย่าเดา พูดว่า <q>ตอนนี้เรายังไม่มีตัวเลขนั้นครับ แต่เป็นสิ่งที่เราจะวัดใน pilot รอบหน้า</q> หรือส่งต่อ <q>ขอให้ CFO ช่วยตอบเรื่องนี้ครับ</q></p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>ตัวเลขที่ต้องจำ</h2>
+    <p class="lede"><span class="chip ours">ของเรา</span>ข้อมูลจากแอปและ survey ของเราเอง <span class="chip solid">มีแหล่ง</span>อ้างอิงข่าวหรืองานวิจัยได้ <span class="chip est">ประมาณการ</span>คำนวณเอง บอกกรรมการว่าเป็นค่าประมาณ</p>
+  </div>
+
+  <div class="num-group">
+    <h3>แอปของเรา</h3>
+    <div class="nums">
+      <div class="num own"><div class="v">130+ เมนู</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>อาหารไทยและของกินคนเข้ายิมในแอป ใช้ได้แม้ไม่มีเน็ต</p></div></div>
+      <div class="num own"><div class="v">29 tests</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>automated test ที่รันทุกครั้งที่แก้โค้ด ผ่านทั้งหมด</p></div></div>
+      <div class="num own"><div class="v">&lt; 5 วินาที</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>เป้าเวลา log ต่อหนึ่งมื้อ</p></div></div>
+      <div class="num own"><div class="v">40% / 14 วัน</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>เป้า retention: ยังใช้อยู่ในวันที่ 14</p></div></div>
+      <div class="num own"><div class="v">1.6–2.2 g/kg</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>เป้าโปรตีนในแอป: คงที่ 1.6 · สร้างกล้าม 2.0 · ลดไขมัน 2.2 เช่น 70 กก. สร้างกล้าม = 140 g/วัน</p></div></div>
+    </div>
+  </div>
+
+  <div class="num-group">
+    <h3>Pilot survey (10 คน)</h3>
+    <div class="nums">
+      <div class="num own"><div class="v">4.8 / 5</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>ความง่ายในการใช้งาน (สูงสุดในทุกหัวข้อ)</p></div></div>
+      <div class="num own"><div class="v">4.6 / 5</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>ช่วยวางแผนการกินได้จริง</p></div></div>
+      <div class="num own"><div class="v">4.4 / 5</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>UI และความน่าสนใจของแอป</p></div></div>
+      <div class="num own"><div class="v">4.0 / 5</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>เมนูครอบคลุม (ต่ำสุด) เพิ่มเมนูที่หาไม่เจอแล้ว: ข้าวผัดไข่ หมูฝอย โยเกิร์ตรสธรรมชาติ</p></div></div>
+      <div class="num own"><div class="v">8 ใน 10</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>ออกกำลังกายอย่างน้อยสัปดาห์ละครั้ง</p></div></div>
+      <div class="num own"><div class="v">5 ใน 10</div><div class="d"><p class="say"><span class="chip ours">ของเรา</span>ยอมจ่ายถ้ามี AI ถ่ายรูปอาหาร (3 คน ≤ 49 บาท, 1 คน 50–99, 1 คน 100+)</p></div></div>
+    </div>
+  </div>
+
+  <div class="num-group">
+    <h3>ตลาดและเทรนด์</h3>
+    <div class="nums">
+      <div class="num"><div class="v">44.4%</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>คนไทยที่ออกกำลังกายสม่ำเสมอ ปี 2024</p><p class="src">Kasikorn Research [1]</p></div></div>
+      <div class="num"><div class="v">&gt; 1.2 หมื่นล้าน ฿</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>รายได้ธุรกิจฟิตเนสไทยปี 2025 โต 18% และกว่า 80% อยู่กรุงเทพ</p><p class="src">Kasikorn Research [1]</p></div></div>
+      <div class="num"><div class="v">US$411M</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>ตลาด Digital Fitness &amp; Well-Being ไทย ปี 2024 (ราว 1.4 หมื่นล้านบาท) เป็นค่าคาดการณ์ของ Statista</p><p class="src">Statista [2]</p></div></div>
+      <div class="num"><div class="v">20,000+</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>นักกีฬา HYROX Bangkok ส.ค. 2026 ใหญ่ที่สุดในเอเชีย และมี HYROX training club ในไทยราว 190 แห่ง</p><p class="src">Nation Thailand [3][4]</p></div></div>
+      <div class="num"><div class="v">18 เหรียญทอง</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>ไทยใน Asian Games 2026 (จบ 4 ต.ค.) ดีที่สุดเท่าที่เคยแข่งนอกบ้าน</p><p class="src">Nation Thailand [5]</p></div></div>
+      <div class="num"><div class="v">64% / 36%</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>Android / iPhone ในไทย (ส.ค. 2026) เหตุผลที่ต้องรองรับทั้งสองด้วย Flutter</p><p class="src">Statcounter [6]</p></div></div>
+    </div>
+  </div>
+
+  <div class="num-group">
+    <h3>Privacy และการเลิกใช้</h3>
+    <div class="nums">
+      <div class="num"><div class="v">~150 ล้านบัญชี</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>MyFitnessPal โดนแฮ็กปี 2018 (username, email, password)</p><p class="src">NBC News, Have I Been Pwned [7][8]</p></div></div>
+      <div class="num"><div class="v">52%</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>คนอเมริกันที่กังวลเรื่อง privacy ของแอปสุขภาพ แม้แอปนั้นโรงพยาบาลเป็นคนดูแล (ต.ค. 2025)</p><p class="src">KFF Health Tracking Poll [9]</p></div></div>
+      <div class="num"><div class="v">3%</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>จาก 190,000 ดาวน์โหลดของแอปบันทึกอาหาร มีแค่ 3% ที่ใช้เกิน 1 สัปดาห์ (อ้างผ่าน Big Think)</p><p class="src">Big Think [10]</p></div></div>
+      <div class="num"><div class="v">1.6 g/kg</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>โปรตีนที่เกินจากนี้ไม่ช่วยให้กล้ามโตเพิ่ม (meta-analysis 49 RCT, 1,863 คน)</p><p class="src">Morton et al. 2018, BJSM [11]</p></div></div>
+    </div>
+  </div>
+
+  <div class="num-group">
+    <h3>เงินและคู่แข่ง</h3>
+    <div class="nums">
+      <div class="num"><div class="v">US$99 / ปี</div><div class="d"><p class="say"><span class="chip solid">มีแหล่ง</span>ค่า Apple Developer ส่วน Google Play จ่ายครั้งเดียว US$25 ไม่มีค่า server</p><p class="src">จาก Business Model Canvas ของทีม</p></div></div>
+      <div class="num"><div class="v">~7 คน</div><div class="d"><p class="say"><span class="chip est">ประมาณการ</span>จำนวนคนที่จ่าย 49 ฿/เดือนทั้งปี ก็คุ้มค่า Apple แล้ว (คิดที่ ~33 ฿/US$ และ store หัก 15%)</p></div></div>
+      <div class="num"><div class="v">~2,000–3,000 ฿</div><div class="d"><p class="say"><span class="chip est">ประมาณการ</span>MyFitnessPal Premium ต่อปี (ราว US$80) ราคาในไทยอาจต่างนี้ เช็กในแอปก่อนพูด</p><p class="src">รีวิวราคาปี 2026 [12]</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>คำถามที่น่าจะโดน</h2>
+    <p class="lede">กดเลือกเพื่อดูเฉพาะคำถามของคนนั้น ป้าย <span class="tough">ยาก</span> คือคำถามที่ควรซ้อมพูดออกเสียงก่อน</p>
+  </div>
+
+  <div class="filter" role="group" aria-label="กรองตามคนตอบ">
+    <button type="button" id="f-all" data-f="all" aria-pressed="true">ทั้งหมด</button>
+    <button type="button" id="f-ton" data-f="ton" aria-pressed="false">ต้น · Product &amp; Tech</button>
+    <button type="button" id="f-cmo" data-f="cmo" aria-pressed="false">CMO</button>
+    <button type="button" id="f-cfo" data-f="cfo" aria-pressed="false">CFO</button>
+    <button type="button" id="f-tough" data-f="tough" aria-pressed="false">เฉพาะข้อยาก</button>
+  </div>
+
+  <div class="qs" id="qs">
+
+    <article class="q" data-who="ton">
+      <div class="q-top"><span class="who">ต้น</span></div>
+      <h3>MyFitnessPal ก็มีแบบฟรี ทำไมคนต้องมาใช้แอปของคุณ?</h3>
+      <div class="a">
+        <p>MyFitnessPal เก่งเรื่องฐานข้อมูลใหญ่ครับ แต่ต้องสมัครบัญชี มีโฆษณา และหลายฟีเจอร์ย้ายไปอยู่ใน Premium ที่ราว ๆ 2–3 พันบาทต่อปี</p>
+        <p>ของเราไม่ต้องสมัคร ไม่มีโฆษณา มีเมนูไทยในตัวกว่า 130 เมนู log แคลกับโปรตีนพร้อมกันในไม่กี่วินาที และข้อมูลไม่ออกจากเครื่องเลย เราไม่ได้จะทำทุกอย่าง เราจะเป็นแอปที่คนไทยที่เข้ายิมเปิดแล้วใช้ได้ทันทีครับ</p>
+        <p class="keep">จำ: <b>130+ เมนู</b> · <b>ไม่ต้องสมัคร ไม่มีโฆษณา</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="cfo" data-tough>
+      <div class="q-top"><span class="who">CFO</span><span class="tough">ยาก</span></div>
+      <h3>ฟรี ไม่มีโฆษณา ไม่ขายข้อมูล แล้วจะหาเงินจากไหน?</h3>
+      <div class="a">
+        <p>เราแบ่งเป็น 2 phase ครับ Phase 1 ฟรีทั้งหมด เพื่อพิสูจน์ก่อนว่าคนใช้ต่อจริง เป้าคือ 40% ยังใช้อยู่ในวันที่ 14</p>
+        <p>Phase 2 เปิด premium แบบเลือกจ่าย เช่น ถ่ายรูปอาหาร หรือ backup จาก survey ครึ่งหนึ่งยอมจ่ายถ้ามีฟีเจอร์ถ่ายรูป และส่วนใหญ่รับได้ที่ไม่เกิน 49 บาทต่อเดือน ส่วนต้นทุนเราเกือบเป็นศูนย์เพราะไม่มี server เราจะไม่ขายข้อมูลเด็ดขาด เพราะนั่นคือเหตุผลที่คนเลือกใช้เราครับ</p>
+        <p class="keep">จำ: <b>5 ใน 10 ยอมจ่าย</b> · <b>≤ 49 ฿/เดือน</b> · <b>ไม่มี server</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="cfo">
+      <div class="q-top"><span class="who">CFO</span></div>
+      <h3>ตลาดใหญ่แค่ไหน?</h3>
+      <div class="a">
+        <p>ตลาด digital fitness ในไทย Statista ประเมินไว้ราว 411 ล้านดอลลาร์ หรือประมาณ 1.4 หมื่นล้านบาทครับ ธุรกิจฟิตเนสไทยปี 2025 โต 18% และคนไทยเกือบครึ่ง คือ 44.4% ออกกำลังกายสม่ำเสมอ</p>
+        <p>แต่เราไม่ได้จะเริ่มจากทั้งตลาด เราเริ่มจากกลุ่มที่เข้าถึงได้ทันที คือนักศึกษาแพทย์และเพื่อนที่เข้ายิม แล้วขยายผ่าน community อย่าง HYROX ที่มี training club ในไทยราว 190 แห่งครับ</p>
+        <p class="keep">จำ: <b>~1.4 หมื่นล้าน ฿</b> · <b>44.4%</b> · <b>โต 18%</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton" data-tough>
+      <div class="q-top"><span class="who">ต้น</span><span class="tough">ยาก</span></div>
+      <h3>ข้อมูลอยู่แค่ในเครื่อง ถ้ามือถือหายหรือเปลี่ยนเครื่องล่ะ?</h3>
+      <div class="a">
+        <p>ตอนนี้ข้อมูลจะหายไปกับเครื่องครับ เป็น trade-off ที่เราเลือกเพื่อ privacy</p>
+        <p>สิ่งที่เรากำลังทำต่อคือ backup แบบที่ผู้ใช้เป็นเจ้าของไฟล์เอง เช่น export ไปเก็บใน Google Drive หรือ iCloud ของตัวเอง ข้อมูลก็ยังไม่ผ่านเราเหมือนเดิม และอยู่ในหน้า Current Status ของเราแล้วครับ</p>
+        <p class="keep">ห้ามพูดว่า "ข้อมูลไม่มีวันหาย" เพราะตอนนี้ยังไม่จริง</p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton">
+      <div class="q-top"><span class="who">ต้น</span></div>
+      <h3>ตัวเลขแคลและโปรตีนในแอปแม่นแค่ไหน?</h3>
+      <div class="a">
+        <p>เป็นค่าประมาณจากตารางคุณค่าทางโภชนาการอาหารไทยครับ เราเลยแสดงเครื่องหมาย ≈ ทุกครั้ง และผู้ใช้แก้ตัวเลขเองได้</p>
+        <p>สำหรับคนออกกำลังกาย ความสม่ำเสมอสำคัญกว่าความแม่นระดับกรัม ถ้า log ทุกวันด้วยวิธีเดิม แนวโน้มก็ถูกต้อง ขั้นต่อไปเราจะเทียบค่ากับตารางของ INMU และ อย. ครับ</p>
+        <p class="keep">จำ: <b>≈ ค่าประมาณ แก้เองได้</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton" data-tough>
+      <div class="q-top"><span class="who">ต้น</span><span class="tough">ยาก</span></div>
+      <h3>คนเลิกใช้แอปนับแคลเร็วมาก ทำไมแอปคุณจะต่างออกไป?</h3>
+      <div class="a">
+        <p>จริงครับ มีข้อมูลว่าแอปบันทึกอาหารที่ถูกดาวน์โหลด 190,000 ครั้ง มีแค่ 3% ที่ใช้เกินหนึ่งสัปดาห์ และเหตุผลหลักคือ log ยุ่งยาก</p>
+        <p>เราเลยออกแบบมาที่ความเร็ว เป้าคือไม่เกิน 5 วินาทีต่อมื้อ มีเมนูไทยในตัว เมนูที่กินบ่อยขึ้นมาก่อน มี streak และฉลองเมื่อโปรตีนถึงเป้า เป้าของเราคือ 40% ยังใช้ในวันที่ 14 และเราจะวัดจริงใน pilot รอบหน้าครับ</p>
+        <p class="keep">จำ: <b>3%</b> · <b>&lt; 5 วิ</b> · <b>40% วันที่ 14</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="cmo" data-tough>
+      <div class="q-top"><span class="who">CMO</span><span class="tough">ยาก</span></div>
+      <h3>Survey แค่ 10 คน เชื่อถือได้เหรอ?</h3>
+      <div class="a">
+        <p>ยอมรับครับว่า 10 คนน้อย เราใช้เป็นสัญญาณบอกทิศทาง ไม่ใช่ข้อสรุป</p>
+        <p>แต่มันเอาไปใช้ได้จริง ผู้ใช้บอกว่าหาบางเมนูไม่เจอ อย่างข้าวผัดไข่ หมูฝอย ตอนนี้เราเพิ่มเข้าไปแล้ว รอบหน้าเราจะขยาย pilot และวัดจากพฤติกรรมจริง คือคนยังใช้อยู่ไหมในวันที่ 14 ไม่ใช่แค่คะแนนความพอใจครับ</p>
+        <p class="keep">จำ: <b>ความง่าย 4.8/5</b> · <b>แก้ feedback แล้ว</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="cmo" data-tough>
+      <div class="q-top"><span class="who">CMO</span><span class="tough">ยาก</span></div>
+      <h3>คนเข้ายิมแคร์เรื่อง privacy จริงเหรอ มีตัวเลขไหม?</h3>
+      <div class="a">
+        <p>ปี 2018 MyFitnessPal โดนแฮ็กไปราว 150 ล้านบัญชีครับ และ survey ปี 2025 ในอเมริกาพบว่าแม้แอปสุขภาพที่โรงพยาบาลดูแล คนก็ยังกังวลเรื่อง privacy ถึง 52%</p>
+        <p>ส่วนตัวเลขว่าคนเข้ายิมในไทยกี่ % จะย้ายแอปเพราะ privacy ตอนนี้ยังไม่มีใครวัดไว้ เราจะใส่คำถามนี้ใน survey รอบหน้า และสำหรับเรา privacy ไม่ใช่จุดขายเดียว คนที่ไม่แคร์ privacy ก็ยังได้ความเร็วและไม่มีโฆษณาครับ</p>
+        <p class="keep">จำ: <b>150 ล้านบัญชี</b> · <b>52%</b> · ตอบตรง ๆ ว่ายังไม่มีตัวเลขไทย</p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton">
+      <div class="q-top"><span class="who">ต้น</span></div>
+      <h3>ถ้าแอปใหญ่ทำแบบเดียวกันบ้างล่ะ?</h3>
+      <div class="a">
+        <p>แอปใหญ่หาเงินจากข้อมูล โฆษณา และ subscription บน cloud ครับ การเปลี่ยนเป็นเก็บข้อมูลในเครื่องอย่างเดียวขัดกับ business model ของเขาเอง</p>
+        <p>ของเราเกิดมาแบบนี้ตั้งแต่แรก มีเมนูไทยและภาษาไทยที่แอปต่างชาติไม่ได้โฟกัส และเราเป็นทีมเล็ก feedback จาก pilot เราแก้เสร็จได้ในไม่กี่วันครับ</p>
+        <p class="keep">จำ: <b>local-only ขัดกับ business model ของแอปใหญ่</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton">
+      <div class="q-top"><span class="who">ต้น</span></div>
+      <h3>ทำไมไม่มีฟีเจอร์ถ่ายรูปให้ AI นับแคลเหมือน Cal AI?</h3>
+      <div class="a">
+        <p>AI ถ่ายรูปส่วนใหญ่ต้องส่งรูปขึ้น cloud ซึ่งขัดกับจุดยืนเรื่อง privacy ครับ และจาก survey ครึ่งหนึ่งบอกว่าจะไม่จ่ายแม้มีฟีเจอร์นี้</p>
+        <p>เราเลยทำ log ด้วยมือให้เร็วที่สุดก่อน ถ้าจะเพิ่ม AI จะเป็น premium ที่ผู้ใช้เลือกเปิดเอง และบอกชัด ๆ ว่ารูปไปที่ไหนครับ</p>
+        <p class="keep">จำ: <b>5 ใน 10 ไม่จ่าย</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton">
+      <div class="q-top"><span class="who">ต้น</span></div>
+      <h3>ทำไมนับแค่แคลกับโปรตีน ไม่นับ carb กับ fat?</h3>
+      <div class="a">
+        <p>เพราะ 2 ตัวนี้มีผลกับเป้าหมายของคนเข้ายิมมากที่สุดครับ และยิ่งช่องให้กรอกน้อย คนยิ่ง log ต่อ</p>
+        <p>งานวิจัย meta-analysis ปี 2018 จาก 49 การทดลองพบว่าโปรตีนประมาณ 1.6 กรัมต่อกิโลต่อวันคือจุดที่กล้ามโตเต็มที่ แอปเราตั้งเป้า 1.6 ถึง 2.2 ตามเป้าหมาย เช่น คน 70 กิโลที่อยากสร้างกล้าม เป้าคือ 140 กรัมต่อวันครับ</p>
+        <p class="keep">จำ: <b>1.6 g/kg</b> · <b>70 กก. → 140 g</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton" data-tough>
+      <div class="q-top"><span class="who">ต้น</span><span class="tough">ยาก</span></div>
+      <h3>ใช้ AI เขียนโค้ด แล้วคุณภาพกับการดูแลระยะยาวเป็นยังไง?</h3>
+      <div class="a">
+        <p>AI ช่วยเขียนครับ แต่ทุกการแก้ต้องผ่าน automated test 29 ตัวและตัวตรวจโค้ดก่อน แล้วเราลองในแอปจริงทุกครั้ง</p>
+        <p>ผมเป็นคนตัดสินใจว่าแอปต้องทำอะไร AI เป็นเครื่องมือ เหมือนที่ทีมใหญ่ใช้ framework ข้อดีคือทีมเล็กแบบเราแก้ feedback ได้ในไม่กี่วันครับ</p>
+        <p class="keep">จำ: <b>29 tests ผ่านหมด</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="cmo">
+      <div class="q-top"><span class="who">CMO</span></div>
+      <h3>จะหาผู้ใช้ 1,000 คนแรกยังไง?</h3>
+      <div class="a">
+        <p>เริ่มจากกลุ่มที่เข้าถึงได้ทันทีครับ คือเพื่อนนักศึกษาแพทย์และเพื่อนที่เข้ายิม แล้วไปที่ community ที่คนแคร์เรื่องกิน เช่น HYROX training club ราว 190 แห่งในไทย กลุ่ม fitness บน Reddit และ Discord</p>
+        <p>ควบคู่กับคลิปสั้นบน TikTok และ IG แบบคลิปที่เปิดไปตอนต้น ไม่ต้องใช้งบโฆษณาเยอะ เพราะแอปฟรีและไม่ต้องสมัคร คนกดลองได้ทันทีครับ</p>
+        <p class="keep">จำ: <b>~190 HYROX clubs</b> · <b>20,000+ คนที่ HYROX Bangkok</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="cfo">
+      <div class="q-top"><span class="who">CFO</span></div>
+      <h3>ต้นทุนเท่าไหร่ และเมื่อไหร่จะคุ้มทุน?</h3>
+      <div class="a">
+        <p>แทบไม่มีต้นทุนรายเดือนครับ เพราะไม่มี server ค่าใช้จ่ายหลักคือ Apple Developer ปีละ 99 ดอลลาร์ และ Google Play 25 ดอลลาร์จ่ายครั้งเดียว</p>
+        <p>ถ้าเปิด premium ที่ 49 บาทต่อเดือน มีคนจ่ายประมาณ 7 คนทั้งปีก็คุ้มค่า Apple แล้ว ต้นทุนจริงที่เหลือคือเวลาของทีมครับ</p>
+        <p class="keep">จำ: <b>US$99/ปี</b> · <b>US$25 ครั้งเดียว</b> · <b>~7 คน</b> (บอกว่าเป็นค่าประมาณ)</p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton">
+      <div class="q-top"><span class="who">ต้น</span></div>
+      <h3>ทำไมใช้ Flutter และรองรับ iPhone ไหม?</h3>
+      <div class="a">
+        <p>ในไทยคนใช้ Android ราว 64% และ iPhone ราว 36% ครับ เราต้องรองรับทั้งคู่</p>
+        <p>Flutter เขียนครั้งเดียวได้ทั้ง iOS, Android และเว็บ ทีม 3 คนดูแลได้ด้วยโค้ดชุดเดียว และตอนนี้ลองผ่านเว็บได้ทันทีครับ</p>
+        <p class="keep">จำ: <b>64% / 36%</b></p>
+      </div>
+    </article>
+
+    <article class="q" data-who="ton">
+      <div class="q-top"><span class="who">ต้น</span></div>
+      <h3>ขั้นต่อไปของแอปคืออะไร?</h3>
+      <div class="a">
+        <p>3 อย่างจาก feedback ครับ หนึ่ง backup ที่ผู้ใช้เป็นเจ้าของไฟล์ สอง เพิ่มเมนูที่คนหาไม่เจอ ซึ่งเริ่มทำแล้ว สาม บันทึกการออกกำลังกายเพื่อคำนวณ net calories ที่ผู้ใช้ขอมา</p>
+        <p>หลังจากนั้นทำ pilot รอบใหญ่ขึ้น เพื่อวัด retention วันที่ 14 จริงครับ</p>
+        <p class="keep">จำ: <b>backup · เมนู · ออกกำลังกาย</b></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="dont">
+  <h2>อย่าพูดตัวเลขเหล่านี้</h2>
+  <ul>
+    <li><b>"คนกรุงเทพเป็นสมาชิกยิมแค่ 2%"</b> ตัวเลขนี้เก่า (ราวปี 2019) และยังไม่มีตัวเลขใหม่ที่เชื่อถือได้</li>
+    <li><b>"97% เลิกใช้แอปนับแคลในสัปดาห์แรก"</b> เห็นในเน็ตแต่ไม่มีแหล่งที่มา ใช้ "3% จาก 190,000 ดาวน์โหลด" แทน</li>
+    <li><b>ราคา Cal AI</b> บริษัทไม่ได้ประกาศราคาไว้ ถ้าโดนถามให้บอกว่า "เป็น subscription และฟรีแบบจำกัดจำนวนรูปต่อวัน"</li>
+    <li><b>"Asian Games ยังแข่งอยู่"</b> จบไปแล้วตั้งแต่ 4 ต.ค. 2026</li>
+    <li><b>"ตัวเลขแคลแม่น 100%"</b> หรือ <b>"ข้อมูลไม่มีวันหาย"</b> ทั้งสองข้อยังไม่จริง</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <h2 style="font-size:1rem">แหล่งที่มา</h2>
+  <ol>
+    <li><a href="https://www.kasikornresearch.com/EN/analysis/k-econ/business/Pages/Fitness-Gym-Revenue-CIS3593-KR-2025-07-31.aspx" target="_blank" rel="noopener">Kasikorn Research: Fitness gym revenue 2025</a></li>
+    <li><a href="https://statista.com/outlook/dmo/digital-health/digital-fitness-well-being/thailand" target="_blank" rel="noopener">Statista: Digital Fitness &amp; Well-Being, Thailand</a></li>
+    <li><a href="https://www.nationthailand.com/news/sport/40069918" target="_blank" rel="noopener">Nation Thailand: HYROX Bangkok sets Asian record with 20,000 athletes</a></li>
+    <li><a href="https://www.nationthailand.com/life/40069992" target="_blank" rel="noopener">Nation Thailand: HYROX targets Olympic status amid growth in Thailand</a></li>
+    <li><a href="https://www.nationthailand.com/life/entertainment/40071850" target="_blank" rel="noopener">Nation Thailand: Thailand finishes with 18 golds</a></li>
+    <li><a href="https://gs.statcounter.com/os-market-share/mobile/thailand" target="_blank" rel="noopener">Statcounter: Mobile OS market share, Thailand</a></li>
+    <li><a href="https://www.nbcnews.com/tech/security/under-armour-says-data-hacked-150m-myfitnesspal-app-accounts-n861406" target="_blank" rel="noopener">NBC News: Under Armour says 150M MyFitnessPal accounts hacked</a></li>
+    <li><a href="https://haveibeenpwned.com/breach/MyFitnessPal" target="_blank" rel="noopener">Have I Been Pwned: MyFitnessPal breach</a></li>
+    <li><a href="https://www.kff.org/public-opinion/poll-finding/kff-health-tracking-poll-public-use-and-trust-in-health-care-apps-and-websites/" target="_blank" rel="noopener">KFF Health Tracking Poll: Trust in health care apps</a></li>
+    <li><a href="https://bigthink.com/surprising-science/why-so-many-people-quit-food-logging-apps-in-the-first-week/" target="_blank" rel="noopener">Big Think: Why so many people quit food logging apps in the first week</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">Morton et al. 2018, British Journal of Sports Medicine (PubMed)</a></li>
+    <li><a href="https://www.garagegymreviews.com/myfitnesspal-review" target="_blank" rel="noopener">Garage Gym Reviews: MyFitnessPal review and pricing</a></li>
+  </ol>
+</section>
+
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filter button');
+  var cards = document.querySelectorAll('#qs .q');
+  function apply(f) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+    cards.forEach(function (c) {
+      var show = f === 'all' || (f === 'tough' ? c.hasAttribute('data-tough') : c.dataset.who === f);
+      c.hidden = !show;
+    });
+    try { localStorage.setItem('qa-filter', f); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('qa-filter'); } catch (e) {}
+  if (saved && document.querySelector('.filter button[data-f="' + saved + '"]')) apply(saved);
+})();
+</script>
+</body>
+</html>
